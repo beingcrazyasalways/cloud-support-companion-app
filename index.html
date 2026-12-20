@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Cloud Support Companion</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">Cloud Support Companion</p>
+      <h1>Capture the incident. Keep the evidence.</h1>
+      <p class="sub">Drafts autosave on this device. Nothing is sent anywhere until you copy the summary.</p>
+      <p id="restoreNote" class="restore" hidden>Draft restored from this device.</p>
+      <p id="netState" class="net"></p>
+    </header>
+
+    <form id="incidentForm">
+      <label>Service
+        <input id="service" name="service" placeholder="ASN Finserv website, Sahavia API, Shiv proxy" required />
+      </label>
+      <label>User impact
+        <select id="impact" name="impact">
+          <option>single user</option>
+          <option>many users</option>
+          <option>degraded</option>
+          <option>all users</option>
+          <option>production down</option>
+          <option>data loss</option>
+        </select>
+      </label>
+      <label>Error / symptom
+        <textarea id="errorText" name="errorText" rows="4" placeholder="Example: Neon remaining connection slots are reserved" required></textarea>
+      </label>
+      <label>First seen
+        <input id="firstSeen" name="firstSeen" type="datetime-local" />
+      </label>
+      <label>Customer note
+        <textarea id="customerNote" name="customerNote" rows="3" placeholder="What did the user see? Any workaround?"></textarea>
+      </label>
+      <div class="actions">
+        <button type="submit">Generate summary</button>
+        <button type="button" id="queueBtn" class="secondary">Queue offline</button>
+        <button type="button" id="clearBtn" class="ghost">Clear draft</button>
+      </div>
+    </form>
+
+    <section class="card" aria-live="polite">
+      <h2>Triage result</h2>
+      <p id="result">Fill the form to classify the incident.</p>
+      <textarea id="summary" rows="7" readonly placeholder="Escalation summary will appear here"></textarea>
+      <button type="button" id="copyBtn" class="secondary">Copy summary</button>
+    </section>
+
+    <section class="card">
+      <h2>Offline queue</h2>
+      <ul id="queueList"></ul>
+    </section>
+  </main>
+  <script src="triage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
